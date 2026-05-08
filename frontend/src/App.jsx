@@ -14,7 +14,7 @@ function App() {
                 <nav className="navbar">
                     <div className="container">
                         <div className="nav-content">
-                            <h1 className="logo">💪 FitForge AI</h1>
+                            <h1 className="logo">🔩🧠 ⚡ IronMind AI</h1>
                             <ul className="nav-links">
                                 <li><Link to="/">Workout Generator</Link></li>
                                 <li><Link to="/coach">AI Coach</Link></li>
@@ -36,7 +36,7 @@ function App() {
 
                 <footer className="footer">
                     <div className="container">
-                        <p>&copy; 2024 FitForge AI - Your Personal AI Fitness Coach</p>
+                        <p>&copy; 2024 IronMind AI - Your Personal AI Fitness Coach</p>
                     </div>
                 </footer>
             </div>

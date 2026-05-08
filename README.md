@@ -92,50 +92,97 @@ Choose from multiple AI providers:
 
 3. **Start the app** (same as above)
 
-## Usage
+## 🚀 Deployment Options
 
-- **Frontend:** http://localhost:5173
-- **API Docs:** http://localhost:8000/docs
-- **Health Check:** http://localhost:8000/health
+Since Docker might not work locally, here are cloud deployment options using GitHub Actions:
 
-## Switching AI Providers
+### Option A: Railway (Recommended)
 
-Edit the `.env` file and change `AI_PROVIDER`:
-- `ollama` - Free local AI
-- `gemini` - Google Gemini
-- `claude` - Anthropic Claude
+1. **Create Railway Account:**
+   - Go to https://railway.app and sign up
 
-Then restart the backend server.
+2. **Connect GitHub:**
+   - Link your GitHub repository
+   - Railway will auto-detect your project
 
-## Development
+3. **Add Environment Variables:**
+   - In Railway dashboard, add your secrets:
+     - `AI_PROVIDER=ollama` (or `gemini` with `GOOGLE_API_KEY`)
+     - `DATABASE_URL` (Railway provides PostgreSQL automatically)
 
-### Backend Requirements
-- Python 3.12+
-- FastAPI
-- SQLAlchemy
-- SQLite (for development)
+4. **Deploy:**
+   - Push to main branch - Railway deploys automatically
+   - Or use the deploy workflow in GitHub Actions
 
-### Frontend Requirements
-- Node.js 20+
-- React 18
-- Vite
+### Option B: Render
 
-## Troubleshooting
+1. **Create Render Account:**
+   - Go to https://render.com and sign up
 
-### Ollama Issues
-- Make sure `ollama serve` is running
-- Check if model is installed: `ollama list`
-- Try different models if one doesn't work well
+2. **Create Web Service:**
+   - Connect your GitHub repo
+   - Choose "Web Service" for backend
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 
-### API Key Issues
-- Verify your API key is correct
-- Check your account has credits/permissions
-- Ensure the key is properly set in .env
+3. **Create Static Site:**
+   - Add another service for frontend
+   - Build Command: `npm run build`
+   - Publish Directory: `dist`
 
-### Port Issues
-- Backend runs on port 8000
-- Frontend runs on port 5173
-- Kill processes: `lsof -ti:8000 | xargs kill -9`
+4. **Add Deploy Hook:**
+   - Copy the deploy hook URL to GitHub secrets as `RENDER_DEPLOY_HOOK_URL`
+
+### Option C: Vercel + Railway
+
+- **Frontend:** Deploy to Vercel (free)
+- **Backend:** Deploy to Railway
+- Use the provided GitHub Actions workflow
+
+## 🔧 GitHub Actions Setup
+
+The project includes GitHub Actions workflows for:
+
+- **CI Pipeline:** Tests backend and frontend on every push
+- **Docker Build:** Validates Docker setup (optional)
+- **Deployments:** Auto-deploy to Railway, Render, or Vercel
+
+### Required Secrets (in GitHub repo settings):
+
+For Railway:
+```
+RAILWAY_TOKEN=your_railway_token
+```
+
+For Vercel:
+```
+VERCEL_TOKEN=your_vercel_token
+VERCEL_ORG_ID=your_org_id
+VERCEL_PROJECT_ID=your_project_id
+```
+
+For Render:
+```
+RENDER_DEPLOY_HOOK_URL=your_deploy_hook_url
+```
+
+## 📋 Environment Variables
+
+Create a `.env` file with:
+
+```bash
+# AI Configuration
+AI_PROVIDER=ollama  # or 'gemini' or 'claude'
+OLLAMA_URL=http://localhost:11434
+GOOGLE_API_KEY=your_key_here
+ANTHROPIC_API_KEY=your_key_here
+
+# Database (use Railway/Render provided URL in production)
+DATABASE_URL=sqlite:///./backend/fitforge.db
+
+# Other settings
+ENVIRONMENT=production
+```
 
 1. **Clone the repository**
 ```bash
