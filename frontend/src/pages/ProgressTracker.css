@@ -1,0 +1,122 @@
+.progress-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0 0 16px 0;
+    border-bottom: 2px solid var(--border);
+}
+
+.section-header h2 {
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.form-container {
+    margin-bottom: 32px;
+}
+
+.form-container textarea {
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--surface-alt);
+    border-radius: 8px;
+    color: var(--text-secondary);
+}
+
+.sessions-list {
+    display: grid;
+    gap: 16px;
+}
+
+.session-card {
+    padding: 16px;
+}
+
+.session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.session-header h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin: 0;
+}
+
+.session-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 8px 0;
+}
+
+.session-notes {
+    margin: 12px 0 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .session-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+}

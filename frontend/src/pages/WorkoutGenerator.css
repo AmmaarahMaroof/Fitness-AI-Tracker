@@ -1,0 +1,52 @@
+.generator-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.workout-result {
+    margin-top: 32px;
+}
+
+.workout-result h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: var(--primary);
+}
+
+.workout-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.workout-meta span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.workout-plan {
+    line-height: 1.8;
+    color: var(--text-primary);
+    background-color: var(--surface-alt);
+    padding: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.form-container {
+    margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+    .workout-meta {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
